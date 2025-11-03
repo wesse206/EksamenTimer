@@ -9,4 +9,4 @@
   <li>Die twee inputs op die timer is ure en minute</li>
   <li>Leestyd sit 10 minute van self by die timer</li>
   <li>Die timer is veronderstel om so te fade as die tyd verstreke is</li>
-  <li>Die program was nie besonder deeglik getoets nie. Asb laat weet as daar foute is.</li>
+  <li>Die timer maak gebruik van cookies om die eind tyd te stoor, so die browser kan toegemaak word en die timer sal aangaan.</li>
