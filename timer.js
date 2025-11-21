@@ -11,6 +11,8 @@
   var minsInput = document.getElementById('mins')
   var startTimerButton = document.getElementById('startTimer')
   var stopTimerButton = document.getElementById('stopTimer')
+  var pauseTimerButton = document.getElementById('pauseTimer')
+  var resumeTimerButton = document.getElementById('resumeTimer')
   var timeInput = document.getElementById('time')
   var timeOutput = document.getElementById('timer')
   var progress = document.getElementById('progress')
@@ -30,6 +32,9 @@
   var seksie = document.getElementById('seksie')
   var onderwyserkode = document.getElementById('onderwyserkode')
   var datum = document.getElementById('datum')
+
+  // Global Timer Variables
+  var pause = false
 }
 
 // Event Listeners
@@ -120,8 +125,13 @@
 
   if (document.cookie != '') {
     let cookie = document.cookie.split(';')
-    if (cookie[0].split('=')[1] >= Date.now()) {
+    
+    if (cookie[0].split('=')[1] >= Date.now() && cookie.length == 2) {
       startTimer(cookie)
+    }
+    else if (cookie.length == 3) {
+      resumeTimer()
+      pauseTimer()
     }
   }
 }
@@ -137,6 +147,8 @@ function startTimer(cookie='') {
 
   startTimerButton.style.display = 'none'
   stopTimerButton.style.display = 'inline'
+  pauseTimerButton.style.display = 'inline'
+  resumeTimerButton.style.display = 'none'
 
   timeInput.style.display = 'none'
   timeOutput.style.display = 'flex'
@@ -207,6 +219,7 @@ function startTimer(cookie='') {
       progress.classList.add('flash')
       document.cookie = "time=;expires=Thu, 01 Jan 1970 00:00:01 GMT"
       document.cookie = "distance=;expires=Thu, 01 Jan 1970 00:00:01 GMT"
+      document.cookie = "pause=;expires=Thu, 01 Jan 1970 00:00:01 GMT"
       clearInterval(timer)
     }
     else if (hours == 'NaN'){
@@ -229,6 +242,7 @@ function startTimer(cookie='') {
 function stopTimer() {
   document.cookie = "time=;expires=Thu, 01 Jan 1970 00:00:01 GMT"
   document.cookie = "distance=;expires=Thu, 01 Jan 1970 00:00:01 GMT"
+  document.cookie = "pause=;expires=Thu, 01 Jan 1970 00:00:01 GMT"
   clearInterval(timer)
   leestydText.style.display = 'none'
   progress.style.width = '0%'
@@ -240,9 +254,55 @@ function stopTimer() {
 
   startTimerButton.style.display = 'inline'
   stopTimerButton.style.display = 'none'
+  pauseTimerButton.style.display = 'none'
+  resumeTimerButton.style.display = 'none'
 
   timeInput.style.display = 'flex'
   timeOutput.style.display = 'none'
+}
+
+function pauseTimer() {
+  clearInterval(timer)
+  // countDownDate = cookie[0].split('=')[1]
+  // initialDistance = cookie[1].split('=')[1]
+
+  var countDownDate = document.cookie.split(';')[0].split('=')[1]
+  pauseDistance = countDownDate - Date.now()
+
+  let cookie = document.cookie.split(';')
+  // Clean up cookie
+  document.cookie = "time=;expires=Thu, 01 Jan 1970 00:00:01 GMT"
+  document.cookie = "distance=;expires=Thu, 01 Jan 1970 00:00:01 GMT"
+
+  // Rebuild cookie with pause time
+  document.cookie = cookie[0]
+  document.cookie = cookie[1]
+  document.cookie = 'pause=' + pauseDistance
+  console.log(pauseDistance)
+
+  pauseTimerButton.style.display = 'none'
+  resumeTimerButton.style.display = 'inline'
+  
+}
+
+function resumeTimer() {
+  pauseTimerButton.style.display = 'inline'
+  resumeTimerButton.style.display = 'none'
+
+  let cookie = document.cookie.split(';')
+
+  // Clean up cookie
+  document.cookie = "time=;expires=Thu, 01 Jan 1970 00:00:01 GMT"
+  document.cookie = "distance=;expires=Thu, 01 Jan 1970 00:00:01 GMT"
+  document.cookie = "pause=;expires=Thu, 01 Jan 1970 00:00:01 GMT"
+
+  // Rebuild cookie with new end time
+  let time = (Date.now() + parseInt(cookie[2].split('=')[1]))
+  document.cookie = 'time=' + time
+  document.cookie = 'distance=' + cookie[1].split('=')[1]
+
+  let freshCookie = document.cookie.split(';')
+  startTimer(freshCookie)
 }
 
 function displayOpskrif() {
