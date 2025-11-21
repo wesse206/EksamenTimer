@@ -10,3 +10,4 @@
   <li>Leestyd sit 10 minute van self by die timer</li>
   <li>Die timer is veronderstel om so te fade as die tyd verstreke is</li>
   <li>Die timer maak gebruik van cookies om die eind tyd te stoor, so die browser kan toegemaak word en die timer sal aangaan.</li>
+  <li>Die pause en resume funksie behoort ook te werk ongeag van of die browser oop of toe is. Die klok sal wel op 00:00:00 verskyn as die page refresh word.</li>
